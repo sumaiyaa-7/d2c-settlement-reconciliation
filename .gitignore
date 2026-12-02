@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+data/output/recon.db
+.pytest_cache/
+~$*.xlsx

@@ -1,0 +1,12 @@
+line,amount
+Gateway net charged (captures - refunds),926214.97
+SAP net posted in period,899180.26
+Difference to explain,27034.71
+  explained by BILLING_BLOCK,4058.66
+  explained by CANCELLED_BUT_CAPTURED,3653.63
+  explained by DUPLICATE_CAPTURE,2921.22
+  explained by INTERFACE_FAILURE,7898.61
+  explained by PRICING_MISMATCH,-5434.96
+  explained by REFUND_NOT_POSTED,-3074.93
+  explained by TIMING,17012.48
+Unexplained difference (must be 0.00),0.0

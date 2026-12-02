@@ -1,0 +1,9 @@
+recon_status,label,owner,root_cause,next_action,is_true_break,sort_order
+MATCHED,Matched,-,-,-,False,0
+INTERFACE_FAILURE,Interface failure (IDoc),IT,Order data failed to post to SAP (IDoc error),"Fix interface mapping, reprocess failed IDocs",True,1
+PRICING_MISMATCH,Pricing mismatch,Pricing / IT,Promo discount missing from SAP pricing conditions,"Load promo condition in SAP, re-price and re-bill",True,2
+BILLING_BLOCK,Billing block,Supply Chain,Billing blocked: delivery not confirmed (Z2),"Confirm delivery, release billing block",True,3
+DUPLICATE_CAPTURE,Duplicate capture,IT / Payments,Customer charged twice by gateway retry,"Refund duplicate charge, fix retry logic",True,4
+REFUND_NOT_POSTED,Refund not posted,AR,Refund paid to customer but no SAP credit memo,Create credit memo in SAP,True,5
+CANCELLED_BUT_CAPTURED,Cancelled but captured,AR / Customer Care,Order cancelled but payment still captured,"Refund customer, void capture",True,6
+TIMING,Timing (next period),None (monitor),Posted in SAP after period close,No action; confirm it clears next period,False,7

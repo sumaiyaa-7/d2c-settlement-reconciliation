@@ -85,7 +85,7 @@ Grouping exceptions by gateway, brand, promo and date showed that most of the do
 | Incident_Tickets | One ticket per root cause, linked to the exception log |
 
 ## Power BI
-A star schema (4 fact tables, 4 dimensions) is in `powerbi/data/`. The DAX measures are in [`powerbi/DAX_measures.md`](powerbi/DAX_measures.md), and [`powerbi/BUILD_GUIDE.md`](powerbi/BUILD_GUIDE.md) covers the steps.
+A star schema (4 fact tables, 4 dimensions) is in `powerbi/data/`. The DAX measures are in [`powerbi/DAX_measures.md`](powerbi/DAX_measures.md), and [`powerbi/BUILD_GUIDE.md`](powerbi/BUILD_GUIDE.md) describes the data model and report design. A colour theme is in `powerbi/d2c_theme.json`.
 
 ## How to run
 ```bash

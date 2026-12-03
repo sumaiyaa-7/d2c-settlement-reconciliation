@@ -1,7 +1,7 @@
-ticket_id,exception_type,assigned_to,exceptions_linked,amount_at_risk,pattern_found,root_cause,requested_fix,priority,opened,status
-INC-1001,PRICING_MISMATCH,Pricing / IT,413,8001.99,Velvet Hue Cosmetics only; promo HOLIDAY20,Promo discount missing from SAP pricing conditions,"Load promo condition in SAP, re-price and re-bill",High,2026-11-30,Open
-INC-1002,INTERFACE_FAILURE,IT,91,7898.61,74% between Nov 12-Nov 14,Order data failed to post to SAP (IDoc error),"Fix interface mapping, reprocess failed IDocs",High,2026-11-30,Open
-INC-1003,BILLING_BLOCK,Supply Chain,39,4058.66,No single pattern (random),Billing blocked: delivery not confirmed (Z2),"Confirm delivery, release billing block",Medium,2026-11-30,Open
-INC-1004,CANCELLED_BUT_CAPTURED,AR / Customer Care,46,3653.63,No single pattern (random),Order cancelled but payment still captured,"Refund customer, void capture",Medium,2026-11-30,Open
-INC-1005,REFUND_NOT_POSTED,AR,35,3074.93,No single pattern (random),Refund paid to customer but no SAP credit memo,Create credit memo in SAP,Medium,2026-11-30,Open
-INC-1006,DUPLICATE_CAPTURE,IT / Payments,31,2921.22,CardStream only (100%),Customer charged twice by gateway retry,"Refund duplicate charge, fix retry logic",Medium,2026-11-30,Open
+ticket_id,recon_status,assigned_to,exceptions_linked,amount_at_risk,pattern_found,root_cause,requested_fix,priority,status
+INC-1001,PRICING_MISMATCH,Pricing / IT,413,8001.99,Velvet Hue Cosmetics only; promo HOLIDAY20,Promo discount missing from SAP pricing conditions,"Load promo condition in SAP, re-price and re-bill",High,Open
+INC-1002,INTERFACE_FAILURE,IT,91,7898.61,74% between Nov 12-Nov 14,Order data failed to post to SAP (IDoc error),"Fix interface mapping, reprocess failed IDocs",High,Open
+INC-1003,BILLING_BLOCK,Supply Chain,39,4058.66,No single pattern (random),Billing blocked: delivery not confirmed (Z2),"Confirm delivery, release billing block",Medium,Open
+INC-1004,CANCELLED_BUT_CAPTURED,AR / Customer Care,46,3653.63,No single pattern (random),Order cancelled but payment still captured,"Refund customer, void capture",Medium,Open
+INC-1005,REFUND_NOT_POSTED,AR,35,3074.93,No single pattern (random),Refund paid to customer but no SAP credit memo,Create credit memo in SAP,Medium,Open
+INC-1006,DUPLICATE_CAPTURE,IT / Payments,31,2921.22,CardStream only (100%),Customer charged twice by gateway retry,"Refund duplicate charge, fix retry logic",Medium,Open

@@ -29,35 +29,44 @@ LABELS = {"INTERFACE_FAILURE": "Interface failure (IDoc)", "PRICING_MISMATCH": "
 
 
 def export_model(recon, exc, batch, tickets):
+    """Star schema for Power BI. fact_exceptions holds TRUE breaks only (timing items live in fact_order_recon)."""
     fo = recon[["order_id", "order_date", "brand", "channel", "gateway", "promo_code", "order_status",
                 "oms_expected", "gw_net", "sap_net", "gw_minus_sap", "recon_status"]]
     fo.to_csv(PBI / "fact_order_recon.csv", index=False)
-    exc[["exception_id", "order_id", "order_date", "brand", "gateway", "promo_code", "recon_status",
-         "amount_at_risk", "owner", "days_open", "aging_bucket", "ticket_id", "status"]].to_csv(
+    fe = exc[exc.recon_status != "TIMING"]
+    fe[["exception_id", "order_id", "order_date", "brand", "gateway", "promo_code", "recon_status",
+        "amount_at_risk", "owner", "days_open", "aging_bucket", "ticket_id", "status"]].to_csv(
         PBI / "fact_exceptions.csv", index=False)
-    batch.to_csv(PBI / "fact_batch_recon.csv", index=False)
-    tickets.to_csv(PBI / "fact_incident_tickets.csv", index=False)
+    batch[["batch_id", "gateway", "activity_date", "payout_date", "gross", "fees", "payout_amount",
+           "deposit_id", "bank_amount", "variance", "match_rule", "recon_status"]].to_csv(
+        PBI / "fact_batch_recon.csv", index=False)
+    tickets.rename(columns={"exception_type": "recon_status"})[["ticket_id", "recon_status", "assigned_to", "exceptions_linked", "amount_at_risk",
+             "pattern_found", "root_cause", "requested_fix", "priority", "status"]].to_csv(
+        PBI / "fact_incident_tickets.csv", index=False)
 
-    d = pd.DataFrame({"date": pd.date_range("2026-10-01", "2026-12-05")})
-    d["year"], d["month_num"] = d.date.dt.year, d.date.dt.month
-    d["month"] = d.date.dt.strftime("%b %Y")
-    d["week_start"] = d.date - pd.to_timedelta(d.date.dt.weekday, unit="D")
+    d = pd.DataFrame({"date": pd.date_range("2026-10-01", "2026-11-30")})
+    d["week_start"] = d.date - pd.to_timedelta(d.date.dt.weekday, unit="D")      # Monday
+    d["month_start"] = d.date.dt.to_period("M").dt.start_time
     d["day_name"] = d.date.dt.strftime("%a")
-    d["is_weekend"] = d.date.dt.weekday >= 5
-    d.to_csv(PBI / "dim_date.csv", index=False)
+    # a week counts as complete only if all 7 days are inside Oct 1 - Nov 30
+    d["is_complete_week"] = d.groupby("week_start").date.transform("count") == 7
+    d.to_csv(PBI / "dim_date.csv", index=False, date_format="%Y-%m-%d")
 
-    pd.DataFrame({"brand": sorted(recon.brand.unique())}).to_csv(PBI / "dim_brand.csv", index=False)
+    cat = {"Lumiere Skin": "Skincare", "Velvet Hue Cosmetics": "Makeup", "Aurelle Hair": "Haircare",
+           "Maison Noor Fragrance": "Fragrance"}
+    db = pd.DataFrame({"brand": sorted(recon.brand.unique())})
+    db["category"] = db.brand.map(cat)
+    db.to_csv(PBI / "dim_brand.csv", index=False)
     pd.DataFrame({"gateway": ["CardStream", "PayFlow", "WalletPay"],
-                  "fee_pct": [0.029, 0.026, 0.0349], "fee_fixed": [0.30, 0.25, 0.49],
-                  "settlement_days": [2, 2, 2]}).to_csv(PBI / "dim_gateway.csv", index=False)
+                  "fee_pct": [0.029, 0.026, 0.0349], "fee_fixed": [0.30, 0.25, 0.49]}).to_csv(
+        PBI / "dim_gateway.csv", index=False)
     from reconcile import PLAYBOOK
-    rows = [{"recon_status": "MATCHED", "label": "Matched", "owner": "-", "root_cause": "-",
-             "next_action": "-", "is_true_break": False, "sort_order": 0}]
+    rows = []
     for i, (k, (owner, rc, act)) in enumerate(PLAYBOOK.items(), 1):
-        if k == "UNEXPLAINED":
+        if k in ("UNEXPLAINED", "TIMING"):
             continue
-        rows.append({"recon_status": k, "label": LABELS.get(k, k), "owner": owner, "root_cause": rc,
-                     "next_action": act, "is_true_break": k != "TIMING", "sort_order": i})
+        rows.append({"recon_status": k, "exception_type": LABELS[k], "owner": owner, "root_cause": rc,
+                     "next_action": act})
     pd.DataFrame(rows).to_csv(PBI / "dim_exception_type.csv", index=False)
 
 

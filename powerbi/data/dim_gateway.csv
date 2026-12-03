@@ -1,4 +1,4 @@
-gateway,fee_pct,fee_fixed,settlement_days
-CardStream,0.029,0.3,2
-PayFlow,0.026,0.25,2
-WalletPay,0.0349,0.49,2
+gateway,fee_pct,fee_fixed
+CardStream,0.029,0.3
+PayFlow,0.026,0.25
+WalletPay,0.0349,0.49
